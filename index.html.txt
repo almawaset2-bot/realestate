@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BM Real Estate - عقارات فاخرة للبيع والإيجار</title>
+    <meta name="description" content="أفضل العقارات في مصر - فلل، شقق، أراضي، استثمارات عقارية">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        body { 
+            font-family: 'Cairo', sans-serif; 
+            line-height: 1.6; 
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+        .header.scrolled {
+            padding: 0.5rem 0;
+            backdrop-filter: blur(10px);
+        }
+        .nav { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            padding: 0 2rem;
+        }
+        .logo { 
+            font-size: 1.8rem; 
+            font-weight: 700; 
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .nav-links { 
+            display: flex; 
+            list-style: none; 
+            gap: 2rem;
+        }
+        .nav-links a { 
+            color: white; 
+            text-decoration: none; 
+            transition: all 0.3s;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            right: 0;
+            background: #ff6b35;
+            transition: width 0.3s;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a:hover { color: #ff6b35; }
+        
+        .search-box {
+            background: rgba(255,255,255,0.15);
+            border-radius: 25px;
+            padding: 0.5rem 1rem;
+            display: flex;
+            gap: 1rem;
+            flex: 1;
+            max-width: 400px;
+            margin: 0 2rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .search-box input { 
+            background: none; 
+            border: none; 
+            color: white; 
+            flex: 1;
+            outline: none;
+            font-family: inherit;
+        }
+        .search-box input::placeholder { color: rgba(255,255,255,0.8); }
+        .search-btn {
+            background: #ff6b35;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 20px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        .search-btn:hover { background: #e55a2b; transform: scale(1.05); }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 80px;
+            position: relative;
+        }
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+        .hero-content p {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-right: auto;
+            margin-left: auto;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .cta-btn {
+            background: #ff6b35;
+            color: white;
+            padding: 1.2rem 3rem;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.4s;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(255,107,53,0.3);
+        }
+        .cta-btn:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 15px 40px rgba(255,107,53,0.4); 
+        }
+        .cta-btn.secondary {
+            background: transparent;
+            border: 2px solid white;
+        }
+        .cta-btn.secondary:hover { background: white; color: #333; }
+
+        /* Stats Section */
+        .stats {
+            background: #f8f9fa;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .stat-item h3 {
+            font-size: 3rem;
+            color: #ff6b35;
+            margin-bottom: 0.5rem;
+        }
+        .stat-item p { font-size: 1.2rem; color: #666; }
+
+        /* Properties Section */
+        .properties {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: #1e3c72;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: #ff6b35;
+            position: absolute;
+            bottom: -10px;
+            right: 50%;
+            transform: translateX(50%);
+        }
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 1.2rem;
+            margin-bottom: 4rem;
+        }
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 2.5rem;
+        }
+        .property-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            border: 1px solid #f0f0f0;
+        }
+        .property-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+        .property-img {
+            height: 280px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            cursor: pointer;
+        }
+        .property-img:hover::before {
+            opacity: 0.1;
+        }
+        .property-img::after {
+            content: attr(data-status);
+            background: linear-gradient(45deg, #ff6b35, #ff8e53);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+        }
+        .property-info {
+            padding: 2rem;
+        }
+        .property-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ff6b35;
+            margin-bottom: 0.8rem;
+        }
+        .property-title {
+            font-size: 1.3rem;
+            margin-bottom: 1.2rem;
+            color: #1e3c72;
+            cursor: pointer;
+        }
+        .property-title:hover { color: #ff6b35; }
+        .property-features {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            color: #666;
+        }
+        .property-features i { color: #ff6b35; margin-left: 0.3rem; }
+        .property-location {
+            color: #999;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+        .view-details {
+            color: #ff6b35;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+        .contact h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .contact p {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-right: auto;
+            margin-left: auto;
+        }
+
+        /* Footer */
+        .footer {
+            background: #0f1e3a;
+            color: #ccc;
+            padding: 4rem 2rem 2rem;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+        .footer h3 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+        .footer ul {
+            list-style: none;
+        }
+        .footer ul li {
+            margin-bottom: 0.8rem;
+        }
+        .footer a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer a:hover { color: #ff6b35; }
+        .footer-bottom {
+            border-top: 1px solid #334466;
+            padding-top: 2rem;
+            text-align: center;
+            color: #999;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav { 
+                flex-direction: column; 
+                gap: 1.5rem; 
+                padding: 1rem;
+            }
+            .search-box { 
+                order: -1; 
+                width: 100%; 
+                margin: 0;
+            }
+            .hero-content h1 { font-size: 2.5rem; }
+            .hero-content p { font-size: 1.1rem; }
+            .cta-buttons { flex-direction: column; align-items: center; }
+            .properties-grid { grid-template-columns: 1fr; }
+            .properties { padding: 3rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="nav">
+            <div class="logo">
+                🏠 <span>BM Real Estate</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#properties">العقارات</a></li>
+                <li><a href="#about">عن الشركة</a></li>
+                <li><a href="#contact">اتصل بنا</a></li>
+            </ul>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="ابحث عن عقار، منطقة، سعر...">
+                <button class="search-btn" onclick="searchProperties()">
+                    <i class="fas fa-search"></i> بحث
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 data-aos="fade-up">اكتشف عقارات أحلامك</h1>
+            <p data-aos="fade-up" data-aos-delay="200">
+                أفضل العروض في السوق العقاري المصري<br>
+                فلل فاخرة • شقق عصرية • أراضي استثمارية
+            </p>
+            <div class="cta-buttons">
+                <a href="#properties" class="cta-btn" data-aos="zoom-in">عرض العقارات</a>
+                <a href="#contact" class="cta-btn secondary" data-aos="zoom-in" data-aos-delay="200">تواصل معنا</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3 data-aos="fade-up">+500</h3>
+                <p>عقار متاح</p>
+            </div>
+            <div class="stat-item">
+                <h3 data-aos="fade-up" data-aos-delay="100">98%</h3>
+                <p>معدل رضا العملاء</p>
+            </div>
+            <div class="stat-item">
+                <h3 data-aos="fade-up" data-aos-delay="200">15</h3>
+                <p>سنة خبرة</p>
+            </div>
+            <div class="stat-item">
+                <h3 data-aos="fade-up" data-aos-delay="300">24/7</h3>
+                <p>دعم فني</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Properties Section -->
+    <section class="properties" id="properties">
+        <h2 class="section-title" data-aos="fade-up">العقارات المتاحة</h2>
+        <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">
+            اختر من بين أفضل العروض المتاحة حالياً في السوق
+        </p>
+        <div class="properties-grid" id="propertiesGrid">
+            <div class="property-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="property-img" style="background-image: url('https://images.unsplash.com/photo-1570129477492-45c003edd2be?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80')" data-status="للبيع"></div>
+                <div class="property-info">
+                    <div class="property-price">4,500,000 جنيه</div>
+                    <h3 class="property-title">فيلا فاخرة 4 غرف - التجمع الخامس</h3>
+                    <div class="property-features">
+                        <span><i class="fas fa-bed"></i> 4 غرف نوم</span>
+                        <span><i class="fas fa-bath"></i> 3 حمامات</span>
+                        <span><i class="fas fa-ruler-combined"></i> 400 م²</span>
+                    </div>
+                    <div class="property-location">
+                        <i class="fas fa-map-marker-alt"></i> القاهرة الجديدة
+                    </div>
+                    <a href="#" class="view-details">عرض التفاصيل <i class="fas fa-arrow-left"></i></a>
+                </div>
+            </div>
+
+            <div class="property-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="property-img" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80')" data-status="للإيجار"></div>
+                <div class="property-info">
+                    <div class="property-price">18,000 جنيه/شهر</div>
+                    <h3 class="property-title">شقة فندقية فول أوبشن - الشيخ زايد</h3>
+                    <div class="property-features">
+                        <span><i class="fas fa-bed"></i> 3 غرف</span>
+                        <span><i class="fas fa-bath"></i> 2 حمامات</span>
+                        <span><i class="fas fa-ruler-combined"></i> 220 م²</span>
+                    </div>
+                    <div class="property-location">
+                        <i class="fas fa-map-marker-alt"></i> الشيخ زايد
+                    </div>
+                    <a href="#" class="view-details">عرض التفاصيل <i class="fas fa-arrow-left"></i></a>
+                </div>
+            </div>
+
+            <div class="property-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="property-img" style="background-image: url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80')" data-status="للبيع"></div>
+                <div class="property-info">
+                    <div class="property-price">1,200,000 جنيه</div>
+                    <h3 class="property-title">أرض استثمارية 600م - العاصمة الإدارية</h3>
+                    <div class="property-features">
+                        <span><i class="fas fa-ruler-combined"></i> 600 م²</span>
+                        <span><i class="fas fa-chart-line"></i> عائد مضمون</span>
+                    </div>
+                    <div class="property-location">
+                        <i class="fas fa-map-marker-alt"></i> العاصمة الإدارية
+                    </div>
+                    <a href="#" class="view-details">عرض التفاصيل <i class="fas fa-arrow-left"></i></a>
+                </div>
+            </div>
+
+            <div class="property-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="property-img" style="background-image: url('https://images.unsplash.com/photo-1600566752355-35792bedcfea?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80')" data-status="للبيع"></div>
+                <div class="property-info">
+                    <div class="property-price">3,200,000 جنيه</div>
+                    <h3 class="property-title">توين هاوس - مدينتي</h3>
+                    <div class="property-features">
+                        <span><i class="fas fa-bed"></i> 3 غرف</span>
+                        <span><i class="fas fa-bath"></i> 3 حمامات</span>
+                        <span><i class="fas fa-ruler-combined"></i> 260 م²</span>
+                    </div>
+                    <div class="property-location">
+                        <i class="fas fa-map-marker-alt"></i> مدينتي
+                    </div>
+                    <a href="#" class="view-details">عرض التفاصيل <i class="fas fa-arrow-left"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2 data-aos="fade-up">جاهز للشراء؟ تواصل معنا الآن!</h2>
+        <p data-aos="fade-up" data-aos-delay="200">
+            فريقنا جاهز لمساعدتك في العثور على العقار المثالي
+        </p>
+        <div class="cta-buttons" style="justify-content: center;">
+            <a href="tel:+201001234567" class="cta-btn" style="background: #25D366;">
+                <i class="fab fa-whatsapp"></i> واتساب
+            </a>
+            <a href="tel:+201001234567" class="cta-btn secondary">اتصال هاتفي</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div>
+                <h3>🏠 BM Real Estate</h3>
+                <p>شريكك الموثوق في السوق العقاري المصري منذ 15 عاماً</p>
+                <div style="margin-top: 1rem;">
+                    <a href="#" style="font-size: 1.5rem; margin: 0 0.5rem;"><i class="fab fa-facebook"></i></a>
+                    <a href="#" style="font-size: 1.5rem; margin: 0 0.5rem;"><i class="fab fa-instagram"></i></a>
+                    <a href="#" style="font-size: 1.5rem; margin: 0 0.5rem;"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div>
+                <h3>الخدمات</h3>
+                <ul>
+                    <li><a href="#">بيع وشراء عقارات</a></li>
+                    <li><a href="#">إيجار يومي/شهري</a></li>
+                    <li><a href="#">استشارات عقارية</a></li>
+                    <li><a href="#">تمويل عقاري</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>دعم العملاء</h3>
+                <ul>
+                    <li><a href="#">الأسئلة الشائعة</a></li>
+                    <li><a href="#">سياسة الخصوصية</a></li>
+                    <li><a href="#">شروط الاستخدام</a></li>
+                    <li><a href="#">تواصل معنا</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>تواصل معنا</h3>
+                <p>📱 0100 123 4567</p>
+                <p>📧 info@bmrealestate.com</p>
+                <p>📍 القاهرة، مصر</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 BM Real Estate. جميع الحقوق محفوظة. | مصمم بواسطة Blackbox AI</p>
+        </div>
+    </footer>
+
+    <!-- AOS Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Search functionality
+        function searchProperties() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.querySelectorAll('.property-card');
+            let found = false;
+
+            cards.forEach(card => {
+                const title = card.querySelector('.property-title').textContent.toLowerCase();
+                const location = card.querySelector('.property-location').textContent.toLowerCase();
+                
+                if (title.includes(query) || location.includes(query)) {
+                    card.style.display = 'block';
+                    card.style.animation = 'fadeInUp 0.5s ease';
+                    found = true;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            if (!found && query) {
+                alert('لا توجد نتائج للبحث: "' + query + '"\nجرب كلمات أخرى مثل: التجمع، الشيخ زايد، فيلا...');
+            } else if (!query) {
+                cards.forEach(card => card.style.display = 'block');
+            }
+        }
+
+        // Search on Enter
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchProperties();
+            }
+        });
+
+        // Property details modal (demo)
+        document.querySelectorAll('.view-details').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const title = this.closest('.property-card').querySelector('.property-title').textContent;
+                alert('عقار: ' + title + '\n\nسيتم إضافة صفحة التفاصيل قريباً!\n📞 اتصل على 01001234567 للمزيد من المعلومات');
+            });
+        });
+    </script>
+</body>
+</html>
